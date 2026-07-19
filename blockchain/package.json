@@ -1,0 +1,13 @@
+{
+  "name": "real-estate-registry-blockchain",
+  "version": "1.0.0",
+  "scripts": {
+    "node": "hardhat node --hostname 0.0.0.0",
+    "compile": "hardhat compile",
+    "deploy": "hardhat run scripts/deploy.js --network docker"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.18"
+  }
+}
