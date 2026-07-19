@@ -60,7 +60,30 @@ services:
 
       ipfs:
         condition: service_started
+  ethereum:
+    build:
+      context: ./blockchain
 
+    container_name: real-estate-ethereum
+
+    command: npm run node
+
+    ports:
+      - "8545:8545"
+
+    volumes:
+      - ./blockchain:/app
+      - /app/node_modules
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- --post-data='{\"jsonrpc\":\"2.0\",\"method\":\"eth_chainId\",\"params\":[],\"id\":1}' --header='Content-Type: application/json' http://localhost:8545 || exit 1"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 volumes:
   mongodb_data:
   ipfs_data:
