@@ -1,0 +1,6 @@
+node_modules/
+package-lock.json
+.env
+shared/contract.json
+npm-debug.log
+.DS_Store
