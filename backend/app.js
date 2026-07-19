@@ -7,8 +7,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Serve the framework-free frontend from Express.
-app.use(express.static(path.join(__dirname, "../frontend")));
+const frontendPath = path.resolve(__dirname, "../frontend");
+
+app.use(express.static(frontendPath));
 
 app.get("/health", (request, response) => {
     response.status(200).json({
